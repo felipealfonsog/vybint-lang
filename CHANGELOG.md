@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.1.0 — Foundational draft
+## 0.1.0 — Foundation
+
+- Consolidated the official repository identity, CI evidence, engineering
+  principles, language roadmap and complete lexical grammar descriptions.
+  The syntax frontend implementation is unchanged.
 
 - Adopted the VYBINT identity, .vybi source extension, BSD-3-Clause license and three-layer language model.
 - Initial VYBINT manifesto, syntax specification, EBNF, architecture and RFC.

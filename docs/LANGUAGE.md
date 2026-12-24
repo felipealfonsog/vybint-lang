@@ -82,6 +82,14 @@ correctness. Runtime checks are not formal proofs. Each future diagnostic or
 report should identify the evidence level. Natural language policy strings
 remain unresolved until deliberately formalized and independently accepted.
 
+## General-purpose evolution (proposed)
+
+The current subset is deliberately narrow. Later versions should introduce
+functions and calls, local bindings, control flow, modules, collections,
+error handling, interoperability and eventually explicit concurrency and
+effects. These require separate semantic decisions; anticipated keywords are
+not part of the grammar until an RFC, implementation and tests establish them.
+
 ## Conformance
 
 For 0.1, a conforming frontend accepts the grammar, emits structurally stable

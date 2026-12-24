@@ -4,7 +4,11 @@
 
 **From human intent to verified execution.**
 
-`v0.1.0 · Pre-alpha · Language research & engineering`
+[![Frontend CI](https://github.com/felipealfonsog/vybint-lang/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/felipealfonsog/vybint-lang/actions/workflows/ci.yml)
+[![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD--3--Clause-blue.svg)](LICENSE)
+[![Foundation v0.1.0](https://img.shields.io/badge/Foundation-v0.1.0-informational.svg)](CHANGELOG.md)
+
+**Official repository:** [felipealfonsog/vybint-lang](https://github.com/felipealfonsog/vybint-lang) · Pre-alpha · Language research & engineering
 
 VYBINT (vibe + intent) is an experimental, AI-native, general-purpose
 programming language designed from the ground up for vibe coding. It seeks to
@@ -82,7 +86,24 @@ rather than guessing at runtime.
 - **Secure by design.** Model outputs are untrusted input. Capabilities, validation,
   provenance and review gates belong in the architecture.
 
-## Status
+## Distinctive engineering direction
+
+| Design capability | Purpose | v0.1 status |
+| --- | --- | --- |
+| Intent-first programming | Represent requirements in the language instead of relying only on external prompts | Explicit intent syntax |
+| Semantic contracts | Express preconditions, postconditions and entity invariants | Parsed, not enforced |
+| AI-assisted resolution | Resolve explicitly declared implementation holes | `infer` syntax only |
+| Reproducible AI-assisted builds | Pin accepted candidates and compile without contacting the model | Proposed lock protocol |
+| Implementation provenance | Trace source, candidate identity, approvals and evidence | Proposed |
+| Evidence-based verification | Distinguish parsing, typing, testing and proof | Proposed |
+| General-purpose core | Support complex software systems with or without inference | Foundational syntax subset |
+
+VYBINT is designed for vibe coding, not limited to it. It is a research goal,
+not a verified claim of being the first or only language of this kind. The
+compiler must remain useful without an AI service. No automatic implementation
+or verification should be claimed until its corresponding pipeline exists.
+
+## Foundation status
 
 | Component | Status |
 | :--- | :--- |
@@ -97,11 +118,24 @@ rather than guessing at runtime.
 | Typed IR, interpreter and code generation | Proposed |
 | TypeScript backend, editor tooling | Proposed |
 
+The foundational test suite contains 20 tests and checks four example programs.
+The [first CI run](https://github.com/felipealfonsog/vybint-lang/actions/runs/51671980560)
+passed on Python 3.11, 3.12 and 3.13. These results cover the syntax frontend,
+not execution, contract enforcement or model integration.
+
 ## Quick start
 
 Requirements: Python 3.11 or newer. No third-party runtime dependencies.
 
-From the repository root:
+Clone the official repository:
+
+```bash
+git clone https://github.com/felipealfonsog/vybint-lang.git
+cd vybint-lang
+```
+
+On Arch Linux, an existing Python 3.11+ installation and Git are sufficient for
+running the dependency-free frontend directly. From the repository root:
 
 ```bash
 # Run directly without installing anything on Linux/macOS
@@ -169,6 +203,7 @@ source file is accepted by the parser.
 ```text
 .
 ├── README.md
+├── LICENSE
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── SECURITY.md
@@ -178,13 +213,15 @@ source file is accepted by the parser.
 │   ├── MANIFESTO.md
 │   ├── LANGUAGE.md
 │   ├── ARCHITECTURE.md
+│   ├── GOVERNANCE.md
 │   ├── INFERENCE-PROTOCOL.md
 │   ├── RFC-0001.md
 │   └── adr/
 ├── grammar/vybint.ebnf
 ├── examples/
 ├── src/vybint/
-└── tests/
+├── tests/
+└── .github/
 ```
 
 | Read | Purpose |
@@ -196,6 +233,19 @@ source file is accepted by the parser.
 | [Inference protocol](docs/INFERENCE-PROTOCOL.md) | Proposed AI boundary and build locking |
 | [RFC 0001](docs/RFC-0001.md) | Open design questions |
 | [Roadmap](ROADMAP.md) | Staged delivery and acceptance criteria |
+| [Governance](docs/GOVERNANCE.md) | Maintainer and contribution policy |
+
+## Engineering roadmap
+
+- **0.1 — Foundation:** grammar, lexer, parser, AST, syntax CLI and CI (complete).
+- **0.2 — Semantic Core:** names, types, contracts and a versioned typed IR.
+- **0.3 — Execution Model:** a reference evaluator and basic general-purpose constructs.
+- **0.4 — AI Resolution:** a mock-first resolver, review and candidate locking.
+- **0.5–0.9:** backend, tooling, expanded Core, systems features and stabilization.
+- **1.0 — Stable Language:** documented semantics, compatibility and conformance.
+
+See [ROADMAP.md](ROADMAP.md) for acceptance gates. Version numbers and scope
+beyond the current milestone are provisional; no dates are promised.
 
 ## Development
 
@@ -223,4 +273,4 @@ third-party material remain subject to their respective licenses.
 - Project status: pre-alpha
 - Official project language: English
 - Founder and maintainer: Felipe Alfonso González López
-- Intended repository: `felipealfonsog/vybint-lang`
+- Official repository: [felipealfonsog/vybint-lang](https://github.com/felipealfonsog/vybint-lang)

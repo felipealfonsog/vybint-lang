@@ -1,6 +1,6 @@
 # Founding manifesto
 
-Status: proposal · 0.1
+Status: founding design direction · 0.1
 
 VYBINT is designed as an AI-native, general-purpose programming language and explores a programming model in which intent is not a comment, an
 out-of-band prompt or a substitute for engineering. Intent is structured input
@@ -28,6 +28,15 @@ language make human–AI software construction more understandable and testable?
 6. **Diagnostics are evidence.** A claim should identify what was checked and
    how, not collapse syntax, typing, testing and proof into a green badge.
 7. **Language design is experimental.** Prefer falsifiable prototypes over hype.
+
+## Distinctive research direction
+
+VYBINT treats vibe coding as a language-design problem rather than just an
+editor workflow. Its architecture separates Intent, Core and optional
+Resolver. The goal is a complete general-purpose language, with complex
+implementations built through explicit synthesis and independently checked
+formal semantics. This is a research hypothesis, not a claim of existing
+production capabilities or exclusive historical priority.
 
 ## Initial non-goals
 

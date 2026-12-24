@@ -26,6 +26,17 @@ nodes omit end spans and IDs; formatting/comments are discarded. There is no
 symbol table, type checker, runtime or code generation. The package is a
 development prototype.
 
+## Three-layer model
+
+- **Intent:** declarative goals, constraints and unresolved requirements.
+- **Core:** deterministic, typed program semantics and executable behavior.
+- **Resolver:** an optional synthesis service that produces untrusted candidate
+  source or typed IR; explicit acceptance is separate from compilation.
+
+These layers share compiler infrastructure. The current prototype implements
+the syntax frontend only. Complete Core programs should compile offline once
+the backend exists. The compiler must never implicitly call a model.
+
 ## Planned stages and boundaries
 
 | Stage | Input → output | Trust boundary |
