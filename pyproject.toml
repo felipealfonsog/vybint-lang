@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vybint-lang"
+version = "0.1.0"
+description = "Experimental intent-driven programming language frontend"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+license = {file = "LICENSE"}
+authors = [{name = "Felipe Alfonso González López"}]
+classifiers = ["Development Status :: 2 - Pre-Alpha", "License :: OSI Approved :: BSD License", "Programming Language :: Python :: 3"]
+
+[project.scripts]
+vybint = "vybint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

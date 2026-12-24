@@ -1,0 +1,35 @@
+(* VYBINT 0.1 draft grammar. One application per UTF-8 source file. *)
+program       = "app", identifier, "{", { declaration }, "}", EOF ;
+declaration   = intent | entity | behavior | interface | constraint ;
+intent        = "intent", string, ";" ;
+entity        = "entity", identifier, "{", { field }, "}" ;
+field         = identifier, ":", type, [ comparison, expression ], ";" ;
+type          = "text" | "integer" | "decimal" | "boolean" | identifier ;
+behavior      = "behavior", identifier, "(", [ parameter, { ",", parameter } ],
+                ")", [ "->", type ], "{", { statement }, "}" ;
+parameter     = identifier, ":", type ;
+interface     = "interface", "{", { property }, "}" ;
+property      = identifier, ":", expression, ";" ;
+constraint    = "constraint", "{", { policy }, "}" ;
+policy        = "require", string, ";" ;
+statement     = ( "require" | "ensure" | "emit" | "return" ), expression, ";"
+              | "infer", string, ";"
+              | path, ( "=" | "+=" | "-=" ), expression, ";" ;
+expression    = or_expr ;
+or_expr       = and_expr, { "or", and_expr } ;
+and_expr      = equality, { "and", equality } ;
+equality      = relational, { ( "==" | "!=" ), relational } ;
+relational    = sum, { ( "<" | ">" | "<=" | ">=" ), sum } ;
+sum           = product, { ( "+" | "-" ), product } ;
+product       = unary, { ( "*" | "/" ), unary } ;
+unary         = ( "-" | "not" ), unary | primary ;
+primary       = number | string | "true" | "false" | path | "(", expression, ")" ;
+path          = identifier, { ".", identifier } ;
+comparison    = "<" | ">" | "<=" | ">=" | "==" | "!=" ;
+
+(* Lexical rules; keywords cannot be used as identifiers.
+   Identifiers are ASCII; comments and strings may contain Unicode. *)
+identifier    = letter_or_underscore, { letter_or_underscore | digit } ;
+number        = digit, { digit }, [ ".", digit, { digit } ] ;
+(* string uses JSON-style double quotes and escapes, including \uXXXX.
+   // line comments and ASCII space/tab/CR/LF are ignored. *)

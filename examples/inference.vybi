@@ -1,0 +1,12 @@
+// Unresolved inference is a first-class syntax node, not executable code.
+app Support {
+    intent "Classify support requests without sharing personal data.";
+
+    behavior classify(message: text) -> text {
+        infer "Propose a deterministic classification function.";
+    }
+
+    constraint {
+        require "No network calls or personal data logging.";
+    }
+}

@@ -1,0 +1,7 @@
+app Calculator {
+    intent "Calculate a total with tax.";
+    behavior total(price: decimal, tax: decimal) -> decimal {
+        require price >= 0 and tax >= 0;
+        return price * (1 + tax);
+    }
+}

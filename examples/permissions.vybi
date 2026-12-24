@@ -1,0 +1,12 @@
+app AccessControl {
+    intent "Grant access only to active administrators.";
+
+    entity User {
+        active: boolean;
+        admin: boolean;
+    }
+
+    behavior canAccess(user: User) -> boolean {
+        return user.active and user.admin;
+    }
+}

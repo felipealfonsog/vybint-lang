@@ -1,0 +1,27 @@
+// Typed domain model with machine-readable contracts.
+app Inventory {
+    intent "Manage inventory for a small business.";
+
+    entity Product {
+        name: text;
+        price: decimal >= 0;
+        stock: integer >= 0;
+    }
+
+    behavior sell(product: Product, quantity: integer) {
+        require quantity > 0;
+        require product.stock >= quantity;
+        product.stock -= quantity;
+        ensure product.stock >= 0;
+    }
+
+    interface {
+        style: "minimal, dark, professional";
+        responsive: true;
+    }
+
+    constraint {
+        require "Authenticate all inventory modifications.";
+        require "Never expose sensitive customer data.";
+    }
+}

@@ -1,0 +1,4 @@
+* text=auto
+*.vybi text eol=lf
+*.ebnf text eol=lf
+*.py text eol=lf
